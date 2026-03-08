@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  app:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: bash -c "pip install -e . && streamlit run src/biathlon/dashboard/app.py --server.address 0.0.0.0"
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
