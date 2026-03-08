@@ -1,15 +1,18 @@
-PYTHON ?= python
+PYTHON ?= python3
 
-.PHONY: extract validate build-marts dashboard test
+.PHONY: extract validate build-marts metadata dashboard test
 
 extract:
-	$(PYTHON) -m biathlon.data.extract
+	PYTHONPATH=src $(PYTHON) -m biathlon.data.extract
 
 validate:
-	$(PYTHON) -m biathlon.data.validate
+	PYTHONPATH=src $(PYTHON) -m biathlon.data.validate
 
 build-marts:
-	$(PYTHON) -m biathlon.data.build_marts
+	PYTHONPATH=src $(PYTHON) -m biathlon.data.build_marts
+
+metadata:
+	PYTHONPATH=src $(PYTHON) -m biathlon.data.metadata_report
 
 dashboard:
 	streamlit run src/biathlon/dashboard/app.py

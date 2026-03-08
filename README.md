@@ -39,6 +39,7 @@ Les collections sont configurées dans `.env` et centralisées dans `src/biathlo
 make extract          # extrait MongoDB -> data/raw
 make validate         # contrôles qualité de base
 make build-marts      # construit des tables analytiques simplifiées
+make metadata         # génère docs/metadata_report.md (stats + schéma)
 make dashboard        # lance l'app Streamlit
 make test             # exécute les tests
 ```
